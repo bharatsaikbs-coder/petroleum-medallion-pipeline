@@ -1,176 +1,82 @@
-\# Petroleum Medallion Data Engineering Pipeline
+📌 Project Overview
 
+This project demonstrates a real-world Medallion Architecture (Bronze → Silver → Gold) data engineering pipeline built using Python, SQL Server, and FastAPI.
 
+The pipeline processes crude oil (WTI) price data and transforms it across multiple layers:
 
-\## Project Overview
+Bronze Layer – Raw ingestion
 
+Silver Layer – Cleaned & structured data
 
+Gold Layer – Aggregated analytics-ready dataset
 
-This project implements a full Medallion Architecture (Bronze → Silver → Gold) data pipeline using Python, SQL Server, and FastAPI.
+FastAPI – Exposes Gold data via REST API
 
+🏗 Architecture
 
+Bronze → Silver → Gold → FastAPI → Swagger UI
 
-The pipeline simulates real-time crude oil price streaming and processes it through multiple data quality and transformation layers.
+⚙️ Tech Stack
 
+Python
 
+SQL Server
 
----
+FastAPI
 
+Pandas
 
+Uvicorn
 
-\## Architecture
+Git & GitHub
 
+🔄 Pipeline Flow
+🥉 Bronze Layer
 
+Loads raw crude oil data
 
-Bronze Layer:
+Stores without transformations
 
-\- Raw crude oil price ingestion
+🥈 Silver Layer
 
-\- Streaming simulation
+Cleans null values
 
-\- Live scraping support
+Standardizes date formats
 
-\- Stored in SQL Server
+Adds structured schema
 
+🥇 Gold Layer
 
+Calculates rolling averages
 
-Silver Layer:
+Aggregates insights
 
-\- Data cleansing
+Optimized for analytics queries
 
-\- Schema validation
+API Endpoint
+GET /wti/range?start=YYYY-MM-DD&end=YYYY-MM-DD
 
-\- Basic transformations
+Swagger UI:
+http://127.0.0.1:8000/docs
 
-\- Business-ready structured data
+🚀 How to Run
+uvicorn api:app --reload
 
+🎯 Key Concepts Demonstrated
 
+Medallion Architecture
 
-Gold Layer:
+ETL Pipeline Design
 
-\- Rolling averages (7-day MA)
+SQL Transformations
 
-\- Volatility calculations
+Streaming Simulation
 
-\- Daily returns
+REST API Integration
 
-\- Aggregated analytics-ready dataset
+Production-style Data Modeling
 
+👨‍💻 Author
 
-
----
-
-
-
-\## Tech Stack
-
-
-
-\- Python
-
-\- SQL Server
-
-\- Pandas
-
-\- PyODBC
-
-\- FastAPI
-
-\- Selenium
-
-\- Git \& GitHub
-
-
-
----
-
-
-
-\## Key Features
-
-
-
-\- Real-time streaming simulation
-
-\- Incremental processing (live processor)
-
-\- REST API for data access
-
-\- Medallion Architecture implementation
-
-\- Automated transformation pipeline
-
-
-
----
-
-
-
-\## How to Run
-
-
-
-1\. Activate environment:
-
-&nbsp;  conda activate petroleum
-
-
-
-2\. Run streaming simulation:
-
-&nbsp;  python simulate\_stream.py
-
-
-
-3\. Run live silver processor:
-
-&nbsp;  python silver\_live\_processor.py
-
-
-
-4\. Run gold processor:
-
-&nbsp;  python gold\_live\_processor.py
-
-
-
-5\. Start API:
-
-&nbsp;  uvicorn api:app --reload
-
-
-
----
-
-
-
-\## API Endpoint
-
-
-
-GET /wti/range?start=YYYY-MM-DD\&end=YYYY-MM-DD\&limit=10\&offset=0
-
-
-
----
-
-
-
-\## Author
-
-
-## Screenshots
-
-### Swagger API
-![Swagger](screenshots/swagger_api.png)
-
-### Gold Table
-![Gold](screenshots/gold_table.png)
-
-
-
-
-Bharat Sai
-
-
-
+Bharath Sai
+Data Engineer | Python | SQL | Cloud
